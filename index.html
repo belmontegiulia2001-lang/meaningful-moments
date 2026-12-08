@@ -221,22 +221,29 @@
 
             window.gtmLoaded = true;
 
-            (function(w, d, s, l, i) {
-                w[l] = w[l] || [];
+            window.dataLayer = window.dataLayer || [];
 
-                var f = d.getElementsByTagName(s)[0],
-                    j = d.createElement(s),
-                    dl = l !== 'dataLayer' ? '&l=' + l : '';
+            // Register GTM start event before loading the GTM script
+            window.dataLayer.push({
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
+            });
 
-                j.async = true;
+            var firstScript =
+                document.getElementsByTagName('script')[0];
 
-                j.src =
-                    'https://www.googletagmanager.com/gtm.js?id='
-                    + i + dl;
+            var gtmScript =
+                document.createElement('script');
 
-                f.parentNode.insertBefore(j, f);
+            gtmScript.async = true;
 
-            })(window, document, 'script', 'dataLayer', GTM_ID);
+            gtmScript.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+
+            firstScript.parentNode.insertBefore(
+                gtmScript,
+                firstScript
+            );
         }
 
 
