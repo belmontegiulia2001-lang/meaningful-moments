@@ -1,390 +1,405 @@
-/* =========================================================
-   MEANINGFUL MOMENTS - CHRISTMAS GIFT CAMPAIGN
-   Custom CSS with Bootstrap 5.3.3
-   ========================================================= */
+
+/* ==================================================
+   MEANINGFUL MOMENTS
+   Christmas Gift Edit - Landing Page
+   ================================================== */
 
 
-/* 1. COLOUR PALETTE */
+/* 1. COLOURS AND GLOBAL SETTINGS */
 
 :root {
-    --green-dark: #35483B;
-    --green-deep: #26382E;
+    --dark-green: #35483B;
+    --deep-green: #26382E;
     --sage: #C5D3C4;
-    --sage-light: #EEF2EC;
+    --light-sage: #EEF2EC;
     --cream: #FAF8F3;
     --gold: #B89A62;
-    --ink: #303630;
+    --white: #FFFFFF;
+    --ink: #26342C;
     --muted: #6C756D;
 }
 
-
-/* 2. GLOBAL STYLES */
-
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 85px;
 }
 
 body {
-    margin: 0;
+    font-family: 'DM Sans', sans-serif;
     background-color: var(--cream);
     color: var(--ink);
-    font-family: "DM Sans", sans-serif;
+    line-height: 1.7;
 }
 
-h1,
-h2,
-.navbar-brand,
-.footer-brand {
-    font-family: "Playfair Display", serif;
-}
-
-
-/* 3. NAVIGATION - SAMIR */
-
-.navbar {
-    min-height: 76px;
-    padding: 14px 0;
-    background-color: var(--green-dark);
-}
-
-.navbar-brand,
-.navbar-brand:visited {
-    color: #ffffff !important;
-    font-size: 24px;
-    font-weight: 600;
+a {
     text-decoration: none;
 }
 
+
+/* 2. NAVIGATION */
+
+.navbar {
+    width: 100%;
+    background-color: var(--dark-green);
+    padding: 18px 0;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-brand {
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
 .navbar-brand:hover {
-    color: var(--sage) !important;
+    color: var(--sage);
 }
 
 .btn-nav {
-    padding: 10px 20px;
-    border: 1px solid var(--sage);
-    border-radius: 3px;
     background-color: var(--sage);
-    color: var(--green-dark) !important;
+    color: var(--deep-green);
+    border: 1px solid var(--sage);
+    border-radius: 4px;
+    padding: 11px 24px;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
+    transition: all 0.3s ease;
 }
 
 .btn-nav:hover {
-    background-color: transparent;
-    color: #ffffff !important;
-    border-color: #ffffff;
+    background-color: var(--white);
+    color: var(--deep-green);
+    border-color: var(--white);
 }
 
 
-/* 4. HERO SECTION - SAMIR */
+/* 3. HERO SECTION */
 
 .hero {
     min-height: 610px;
-    padding: 90px 0;
     display: flex;
     align-items: center;
+    justify-content: center;
     text-align: center;
-    color: #ffffff;
+    color: var(--white);
+    background: linear-gradient(
+        135deg,
+        var(--deep-green),
+        var(--dark-green)
+    );
+    padding: 105px 20px 95px;
+}
 
-    background:
-        radial-gradient(
-            ellipse at center,
-            rgba(197, 211, 196, 0.16),
-            transparent 55%
-        ),
-        linear-gradient(
-            135deg,
-            var(--green-deep),
-            var(--green-dark)
-        );
+.hero-container {
+    max-width: 900px;
 }
 
 .eyebrow {
-    margin-bottom: 18px;
     color: var(--gold);
     font-size: 16px;
     font-weight: 700;
     letter-spacing: 3px;
+    margin-bottom: 25px;
 }
 
 .hero h1 {
-    margin-bottom: 22px;
-    color: #ffffff;
-    font-size: clamp(44px, 7vw, 86px);
+    max-width: 850px;
+    margin: 0 auto 25px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 66px);
     font-weight: 500;
-    line-height: 1.1;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
 }
 
 .hero-copy {
-    max-width: 650px;
-    margin: 0 auto 34px;
-    color: rgba(255, 255, 255, 0.9);
+    max-width: 700px;
+    margin: 0 auto 32px;
+    color: rgba(255, 255, 255, 0.92);
     font-size: 18px;
-    line-height: 1.8;
+    line-height: 1.9;
 }
-
-
-/* 5. MAIN CALL TO ACTION */
 
 .btn-primary-custom {
     display: inline-block;
-    padding: 15px 32px;
-    border: 1px solid var(--sage);
-    border-radius: 3px;
     background-color: var(--sage);
-    color: var(--green-deep) !important;
-    font-family: "DM Sans", sans-serif;
+    color: var(--deep-green);
+    border: 1px solid var(--sage);
+    border-radius: 4px;
+    padding: 14px 30px;
     font-size: 15px;
     font-weight: 700;
-    text-decoration: none;
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
 }
 
 .btn-primary-custom:hover {
-    background-color: #ffffff;
-    border-color: #ffffff;
-    color: var(--green-deep) !important;
+    background-color: var(--white);
+    border-color: var(--white);
+    color: var(--deep-green);
     transform: translateY(-2px);
 }
 
 .hero-note {
-    margin-top: 20px;
-    color: rgba(255, 255, 255, 0.72);
+    margin-top: 35px;
+    color: rgba(255, 255, 255, 0.75);
     font-size: 14px;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
 }
 
 
-/* 6. GIFT MESSAGE SECTION - GIULIA */
+/* 4. GIFT MESSAGE SECTION */
 
 .gift-message {
-    padding: 82px 0 88px;
     background-color: var(--cream);
+    padding: 105px 20px;
     text-align: center;
+}
+
+.gift-container {
+    max-width: 820px;
+}
+
+.gift-message .eyebrow {
+    margin-bottom: 20px;
 }
 
 .gift-message h2 {
-    margin-bottom: 18px;
-    color: var(--green-dark);
-    font-size: 48px;
+    color: var(--deep-green);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 5vw, 48px);
     font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 25px;
 }
 
 .message-copy {
-    max-width: 680px;
-    margin: 0 auto 28px;
+    max-width: 700px;
+    margin: 0 auto 20px;
     color: var(--muted);
-    font-size: 16px;
-    line-height: 1.85;
+    font-size: 17px;
+    line-height: 1.9;
 }
-
-
-/* 7. SECONDARY BUTTON */
 
 .btn-outline-custom {
     display: inline-block;
-    padding: 13px 28px;
-    border: 1px solid var(--green-dark);
-    border-radius: 3px;
+    margin-top: 18px;
     background-color: transparent;
-    color: var(--green-dark) !important;
+    color: var(--dark-green);
+    border: 1px solid var(--dark-green);
+    border-radius: 4px;
+    padding: 13px 28px;
+    font-size: 14px;
     font-weight: 700;
-    text-decoration: none;
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
 }
 
 .btn-outline-custom:hover {
-    background-color: var(--green-dark);
-    color: #ffffff !important;
+    background-color: var(--dark-green);
+    color: var(--white);
 }
 
 
-/* 8. FOOTER - GIULIA */
+/* 5. FOOTER */
 
 .footer {
-    padding: 34px 0 28px;
-    background-color: var(--green-deep);
-    color: rgba(255, 255, 255, 0.75);
+    background-color: var(--deep-green);
+    color: var(--white);
+    padding: 55px 20px 35px;
     text-align: center;
 }
 
+.footer-container {
+    max-width: 850px;
+}
+
 .footer-brand {
-    display: inline-block;
-    margin-bottom: 7px;
-    color: #ffffff;
-    font-size: 23px;
-    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 600;
+    margin-bottom: 5px;
 }
 
-.footer-brand:hover {
-    color: var(--sage);
-}
-
-.footer p {
-    margin-bottom: 13px;
+.footer-tagline {
     color: var(--sage);
     font-size: 14px;
+    margin-bottom: 20px;
 }
 
-.footer small {
-    color: rgba(255, 255, 255, 0.58);
-    font-size: 12px;
-}
-
-.footer-cookie-settings a {
+.cookie-settings-link {
+    display: inline-block;
     color: var(--sage);
-    font-size: 13px;
+    font-size: 14px;
     text-decoration: underline;
+    margin-bottom: 25px;
+}
+
+.cookie-settings-link:hover {
+    color: var(--white);
 }
 
 .demo-disclaimer {
-    color: rgba(255, 255, 255, 0.55) !important;
-    font-size: 11px !important;
+    max-width: 650px;
+    margin: 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+    line-height: 1.7;
 }
 
 
-/* 9. COOKIE CONSENT BANNER - RUBAYET */
+/* 6. COOKIE CONSENT BANNER */
 
 .cookie-banner {
     position: fixed;
+    left: 20px;
+    right: 20px;
     bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
     z-index: 9999;
-
-    width: calc(100% - 40px);
-    max-width: 850px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 20px;
+    gap: 25px;
 
-    padding: 24px;
-    background-color: var(--cream);
-    border: 1px solid var(--sage);
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 22px 25px;
+
+    background-color: var(--white);
+    border: 1px solid #E1E5DF;
     border-radius: 8px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.18);
-
-    color: var(--ink);
-    font-family: "DM Sans", sans-serif;
-}
-
-.cookie-banner.hidden {
-    display: none !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16);
 }
 
 .cookie-copy {
     flex: 1;
-    min-width: 220px;
 }
 
 .cookie-copy strong {
     display: block;
-    margin-bottom: 8px;
-    color: var(--green-dark);
-    font-size: 17px;
+    color: var(--deep-green);
+    font-size: 16px;
+    margin-bottom: 5px;
 }
 
 .cookie-copy p {
-    margin: 0 0 8px;
     color: var(--muted);
     font-size: 13px;
     line-height: 1.6;
-}
-
-.cookie-more {
-    color: var(--green-dark);
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: underline;
+    margin-bottom: 0;
 }
 
 .cookie-actions {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
 }
 
 .btn-cookie {
-    padding: 11px 16px;
-    border-radius: 3px;
-    font-family: "DM Sans", sans-serif;
+    min-width: 95px;
+    padding: 11px 17px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
 }
 
-.btn-cookie-accept {
-    background-color: var(--green-dark);
-    border: 1px solid var(--green-dark);
-    color: #ffffff;
+.btn-reject {
+    background-color: var(--white);
+    color: var(--dark-green);
+    border: 1px solid var(--dark-green);
 }
 
-.btn-cookie-accept:hover {
-    background-color: var(--green-deep);
+.btn-reject:hover {
+    background-color: var(--light-sage);
 }
 
-.btn-cookie-reject {
-    background-color: transparent;
-    border: 1px solid var(--green-dark);
-    color: var(--green-dark);
+.btn-accept {
+    background-color: var(--dark-green);
+    color: var(--white);
+    border: 1px solid var(--dark-green);
 }
 
-.btn-cookie-reject:hover {
-    background-color: var(--sage-light);
+.btn-accept:hover {
+    background-color: var(--deep-green);
+}
+
+.cookie-banner.hidden {
+    display: none;
 }
 
 
-/* 10. RESPONSIVE DESIGN */
+/* 7. RESPONSIVE DESIGN */
 
-@media (max-width: 575.98px) {
+@media (max-width: 768px) {
 
     .navbar {
-        min-height: 68px;
+        padding: 15px 0;
     }
 
     .navbar-brand {
-        font-size: 18px;
+        font-size: 20px;
     }
 
     .btn-nav {
-        padding: 8px 12px;
+        padding: 9px 14px;
         font-size: 12px;
     }
 
     .hero {
-        min-height: 560px;
-        padding: 76px 15px;
+        min-height: auto;
+        padding: 90px 20px;
     }
 
     .hero h1 {
-        font-size: 44px;
+        font-size: 43px;
     }
 
     .hero-copy {
         font-size: 16px;
     }
 
+    .eyebrow {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
     .gift-message {
-        padding: 64px 15px;
+        padding: 75px 20px;
     }
 
     .gift-message h2 {
-        font-size: 36px;
+        font-size: 35px;
+    }
+
+    .message-copy {
+        font-size: 15px;
     }
 
     .cookie-banner {
-        bottom: 10px;
-        width: calc(100% - 20px);
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        flex-direction: column;
+        align-items: stretch;
         padding: 18px;
-        gap: 14px;
+        gap: 15px;
     }
 
     .cookie-actions {
@@ -393,7 +408,27 @@ h2,
 
     .btn-cookie {
         flex: 1;
-        padding: 11px 8px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .navbar-brand {
+        font-size: 17px;
+    }
+
+    .btn-nav {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-note {
         font-size: 12px;
     }
+
 }
