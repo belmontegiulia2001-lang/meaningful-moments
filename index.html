@@ -49,12 +49,12 @@
     <!-- External CSS -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Google Consent Mode: default consent settings -->
+    <!-- Google Consent Mode: default consent BEFORE GTM loads -->
     <script>
         window.dataLayer = window.dataLayer || [];
 
         function gtag() {
-            dataLayer.push(arguments);
+            window.dataLayer.push(arguments);
         }
 
         gtag('consent', 'default', {
@@ -151,9 +151,7 @@
 
             <p class="footer-brand">Meaningful Moments</p>
 
-            <p>
-                Give a Gift That Tells a Story.
-            </p>
+            <p>Give a Gift That Tells a Story.</p>
 
             <div class="footer-cookie-settings">
                 <a href="#" id="cookie-settings">
@@ -206,15 +204,15 @@
         // Google Tag Manager container ID
         const GTM_ID = 'GTM-MH9LKVKX';
 
-        // Check whether the visitor has already made a cookie choice
-        let analyticsConsent =
-            localStorage.getItem('analyticsConsent');
-
         const cookieBanner =
             document.getElementById('cookie-banner');
 
+        // Load saved visitor consent
+        let analyticsConsent =
+            localStorage.getItem('analyticsConsent');
 
-        // Load Google Tag Manager only after analytics consent
+
+        // Load Google Tag Manager only once
         function loadGoogleTagManager() {
 
             if (window.gtmLoaded) {
@@ -242,6 +240,18 @@
         }
 
 
+        // Update Google Consent Mode
+        function updateGoogleConsent(status) {
+
+            gtag('consent', 'update', {
+                'analytics_storage': status,
+                'ad_storage': 'denied',
+                'ad_user_data': 'denied',
+                'ad_personalization': 'denied'
+            });
+        }
+
+
         // Accept analytics cookies
         function acceptCookies() {
 
@@ -249,15 +259,12 @@
 
             analyticsConsent = 'granted';
 
-            gtag('consent', 'update', {
-                'analytics_storage': 'granted',
-                'ad_storage': 'denied',
-                'ad_user_data': 'denied',
-                'ad_personalization': 'denied'
-            });
+            // Update consent before loading GTM
+            updateGoogleConsent('granted');
 
             cookieBanner.classList.add('hidden');
 
+            // Load GTM after consent
             loadGoogleTagManager();
         }
 
@@ -269,25 +276,24 @@
 
             analyticsConsent = 'denied';
 
-            gtag('consent', 'update', {
-                'analytics_storage': 'denied',
-                'ad_storage': 'denied',
-                'ad_user_data': 'denied',
-                'ad_personalization': 'denied'
-            });
+            updateGoogleConsent('denied');
 
             cookieBanner.classList.add('hidden');
         }
 
 
-        // Show the cookie banner if no choice has been made
+        // Restore the saved consent choice on page load
         if (analyticsConsent === 'granted') {
+
+            updateGoogleConsent('granted');
 
             cookieBanner.classList.add('hidden');
 
             loadGoogleTagManager();
 
         } else if (analyticsConsent === 'denied') {
+
+            updateGoogleConsent('denied');
 
             cookieBanner.classList.add('hidden');
 
@@ -306,7 +312,7 @@
             .addEventListener('click', rejectCookies);
 
 
-        // Allow visitors to reopen cookie settings
+        // Reopen cookie settings
         document.getElementById('cookie-settings')
             .addEventListener('click', function(event) {
 
@@ -337,7 +343,7 @@
             });
 
 
-        // Custom Event 2: Track when visitors scroll to 50% of the page
+        // Custom Event 2: Track 50% page scroll
         let scrollEventSent = false;
 
         window.addEventListener('scroll', function() {
