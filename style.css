@@ -1,0 +1,400 @@
+
+/* =========================================================
+   MEANINGFUL MOMENTS - CHRISTMAS GIFT CAMPAIGN
+   Custom CSS with Bootstrap 5.3.3
+   ========================================================= */
+
+
+/* 1. COLOUR PALETTE */
+
+:root {
+    --green-dark: #35483B;
+    --green-deep: #26382E;
+    --sage: #C5D3C4;
+    --sage-light: #EEF2EC;
+    --cream: #FAF8F3;
+    --gold: #B89A62;
+    --ink: #303630;
+    --muted: #6C756D;
+}
+
+
+/* 2. GLOBAL STYLES */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+}
+
+h1,
+h2,
+.navbar-brand,
+.footer-brand {
+    font-family: "Playfair Display", serif;
+}
+
+
+/* 3. NAVIGATION - SAMIR */
+
+.navbar {
+    min-height: 76px;
+    padding: 14px 0;
+    background-color: var(--green-dark);
+}
+
+.navbar-brand,
+.navbar-brand:visited {
+    color: #ffffff !important;
+    font-size: 24px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.navbar-brand:hover {
+    color: var(--sage) !important;
+}
+
+.btn-nav {
+    padding: 10px 20px;
+    border: 1px solid var(--sage);
+    border-radius: 3px;
+    background-color: var(--sage);
+    color: var(--green-dark) !important;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.btn-nav:hover {
+    background-color: transparent;
+    color: #ffffff !important;
+    border-color: #ffffff;
+}
+
+
+/* 4. HERO SECTION - SAMIR */
+
+.hero {
+    min-height: 610px;
+    padding: 90px 0;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(197, 211, 196, 0.16),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            var(--green-deep),
+            var(--green-dark)
+        );
+}
+
+.eyebrow {
+    margin-bottom: 18px;
+    color: var(--gold);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    margin-bottom: 22px;
+    color: #ffffff;
+    font-size: clamp(44px, 7vw, 86px);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.hero-copy {
+    max-width: 650px;
+    margin: 0 auto 34px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+
+/* 5. MAIN CALL TO ACTION */
+
+.btn-primary-custom {
+    display: inline-block;
+    padding: 15px 32px;
+    border: 1px solid var(--sage);
+    border-radius: 3px;
+    background-color: var(--sage);
+    color: var(--green-deep) !important;
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-primary-custom:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: var(--green-deep) !important;
+    transform: translateY(-2px);
+}
+
+.hero-note {
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+
+/* 6. GIFT MESSAGE SECTION - GIULIA */
+
+.gift-message {
+    padding: 82px 0 88px;
+    background-color: var(--cream);
+    text-align: center;
+}
+
+.gift-message h2 {
+    margin-bottom: 18px;
+    color: var(--green-dark);
+    font-size: 48px;
+    font-weight: 500;
+}
+
+.message-copy {
+    max-width: 680px;
+    margin: 0 auto 28px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+
+/* 7. SECONDARY BUTTON */
+
+.btn-outline-custom {
+    display: inline-block;
+    padding: 13px 28px;
+    border: 1px solid var(--green-dark);
+    border-radius: 3px;
+    background-color: transparent;
+    color: var(--green-dark) !important;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-custom:hover {
+    background-color: var(--green-dark);
+    color: #ffffff !important;
+}
+
+
+/* 8. FOOTER - GIULIA */
+
+.footer {
+    padding: 34px 0 28px;
+    background-color: var(--green-deep);
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center;
+}
+
+.footer-brand {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #ffffff;
+    font-size: 23px;
+    text-decoration: none;
+}
+
+.footer-brand:hover {
+    color: var(--sage);
+}
+
+.footer p {
+    margin-bottom: 13px;
+    color: var(--sage);
+    font-size: 14px;
+}
+
+.footer small {
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 12px;
+}
+
+.footer-cookie-settings a {
+    color: var(--sage);
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.demo-disclaimer {
+    color: rgba(255, 255, 255, 0.55) !important;
+    font-size: 11px !important;
+}
+
+
+/* 9. COOKIE CONSENT BANNER - RUBAYET */
+
+.cookie-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+
+    width: calc(100% - 40px);
+    max-width: 850px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding: 24px;
+    background-color: var(--cream);
+    border: 1px solid var(--sage);
+    border-radius: 8px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.18);
+
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+}
+
+.cookie-banner[hidden] {
+    display: none !important;
+}
+
+.cookie-copy {
+    flex: 1;
+    min-width: 220px;
+}
+
+.cookie-copy strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--green-dark);
+    font-size: 17px;
+}
+
+.cookie-copy p {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.cookie-more {
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.cookie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-cookie {
+    padding: 11px 16px;
+    border-radius: 3px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-cookie-accept {
+    background-color: var(--green-dark);
+    border: 1px solid var(--green-dark);
+    color: #ffffff;
+}
+
+.btn-cookie-accept:hover {
+    background-color: var(--green-deep);
+}
+
+.btn-cookie-reject {
+    background-color: transparent;
+    border: 1px solid var(--green-dark);
+    color: var(--green-dark);
+}
+
+.btn-cookie-reject:hover {
+    background-color: var(--sage-light);
+}
+
+
+/* 10. RESPONSIVE DESIGN */
+
+@media (max-width: 575.98px) {
+
+    .navbar {
+        min-height: 68px;
+    }
+
+    .navbar-brand {
+        font-size: 18px;
+    }
+
+    .btn-nav {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 560px;
+        padding: 76px 15px;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+
+    .hero-copy {
+        font-size: 16px;
+    }
+
+    .gift-message {
+        padding: 64px 15px;
+    }
+
+    .gift-message h2 {
+        font-size: 36px;
+    }
+
+    .cookie-banner {
+        bottom: 10px;
+        width: calc(100% - 20px);
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .cookie-actions {
+        width: 100%;
+    }
+
+    .btn-cookie {
+        flex: 1;
+        padding: 11px 8px;
+        font-size: 12px;
+    }
+}
